@@ -71,7 +71,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 .foot{width:270px;height:12px;margin:0 auto;border-radius:3px 3px 10px 10px;background:linear-gradient(#f4f4f5,#c7c8cb)}
 .shadow{width:700px;height:40px;margin:-14px auto 0;background:radial-gradient(ellipse at center,rgba(0,0,0,.16),transparent 70%)}
 /* app window inside the screen */
-.win{position:absolute;left:2.5%;top:calc(14px + 3.5%);width:95%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.win{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .app{position:absolute;inset:14px 0 0 0;display:grid;grid-template-rows:26px minmax(0,1fr) 14px;background:#1b1e34;color:#cfd3f0;font-size:7.5px}
 .tb{display:flex;align-items:center;gap:6px;padding:0 8px;background:#23273f;border-bottom:1px solid #30355a}
 .tb .dots{display:flex;gap:4px}.tb .dots i{width:7px;height:7px;border-radius:50%;background:#ff5f57}.tb .dots i:nth-child(2){background:#febc2e}.tb .dots i:nth-child(3){background:#28c840}
@@ -265,8 +265,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 <div class="stage" id="stage">
 <div class="display">
 <img src="studio-display.png" alt="" width="760" height="585"><div class="screen">
-<div class="menubar"><b>Lithra</b><span>File</span><span>Edit</span><span>View</span><span>Layout</span><span>Tools</span><span>Window</span><span class="r">Thu Dec 31 9:41</span></div>
-<img class="win" src="lithra-window.png" alt="Lithra 0.32.0 in dark mode showing the public SiEPIC GSiP ring-modulator circuit with grating couplers, two ring modulators and a germanium detector" width="1920" height="969">
+<img class="win" src="lithra-screen.png" alt="Lithra 0.32.0 in dark mode showing the public SiEPIC GSiP ring-modulator circuit with grating couplers, two ring modulators and a germanium detector" width="2048" height="1152">
 </div>
 </div>
 
