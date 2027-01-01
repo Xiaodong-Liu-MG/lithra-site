@@ -56,9 +56,10 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 /* stage: display + floating panels, laid out at 1300 px and scaled */
 .stage-wrap{width:100%;position:relative;margin:64px auto 0;max-width:1600px;overflow:hidden;height:calc(700px * var(--s,1))}
 .stage{text-align:left;position:absolute;left:50%;top:0;width:1300px;height:700px;transform:translateX(-50%) scale(var(--s,1));transform-origin:top center}
-.display{position:absolute;left:250px;top:20px;width:800px}
+.display{position:absolute;left:270px;top:24px;width:760px;aspect-ratio:5400/4160}
+.display>img{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .bezel{background:#0c0c0e;border-radius:18px;padding:12px;box-shadow:0 0 0 1.5px #2a2a2e inset,0 30px 60px -30px rgba(0,0,0,.35)}
-.screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#15182e}
+.screen{position:absolute;left:2.593%;top:3.365%;width:94.815%;height:69.231%;overflow:hidden;background:#15182e;z-index:1}
 .menubar{height:14px;background:rgba(20,22,40,.92);display:flex;align-items:center;gap:10px;padding:0 10px;font-size:7px;color:#d8dbf2}
 .menubar b{font-weight:700}
 .menubar .r{margin-left:auto}
@@ -261,7 +262,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 <div class="stage-wrap rv d3" id="stageWrap">
 <div class="stage" id="stage">
 <div class="display">
-<div class="bezel"><div class="screen">
+<img src="studio-display.png" alt="" width="760" height="585"><div class="screen">
 <div class="menubar"><b>Lithra</b><span>File</span><span>Edit</span><span>View</span><span>Layout</span><span>Tools</span><span>Window</span><span class="r">Thu Dec 31 9:41</span></div>
 <div class="app">
 <div class="tb"><div class="dots"><i></i><i></i><i></i></div><span class="t">mixed-photonic-test.gds</span><div class="tools"><span class="on">V</span><span>B</span><span>P</span><span>W</span><span>T</span><span>E</span><span>R</span></div><div class="tabs"><span class="on">2D</span><span>2.5D</span><span>DRC</span></div></div>
@@ -278,11 +279,10 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 </div>
 <div class="sb"><span>x <b id="cx">0.00</b> µm</span><span>y <b id="cy">0.00</b> µm</span><span>44 instances</span><span style="margin-left:auto">Metal</span></div>
 </div>
-</div></div>
-<div class="neck"></div><div class="foot"></div><div class="shadow"></div>
+</div>
 </div>
 
-<div class="fp" data-d="-14" style="left:32px;top:70px;width:230px">
+<div class="fp" data-d="-14" style="left:24px;top:70px;width:226px">
 <h6><span class="dots"><i></i><i></i><i></i></span><span class="en">Layers</span><span class="zh">图层</span></h6>
 <div class="li"><svg class="eye"><use href="#i-eye"/></svg><i style="background:#5aa9ff"></i>Si waveguide<em>1/0</em></div>
 <div class="li"><svg class="eye"><use href="#i-eye"/></svg><i style="background:#e7ecff"></i>PinRec<em>1/10</em></div>
@@ -291,12 +291,12 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 <div class="li"><svg class="eye"><use href="#i-eye"/></svg><i style="background:#e08a4c"></i>M2 metal<em>12/0</em></div>
 </div>
 
-<div class="fp" data-d="-8" style="left:14px;top:330px;width:240px">
+<div class="fp" data-d="-8" style="left:14px;top:330px;width:236px">
 <h6><span class="dots"><i></i><i></i><i></i></span><span class="en">Cell hierarchy</span><span class="zh">单元层次</span></h6>
 <div class="tree"><div class="on">TOP</div><div>├ Universal_GC <span>× 22</span></div><div>├ ebeam_dc_te1550 <span>× 4</span></div><div>├ MMI_2x2 <span>× 2</span></div><div>└ SUPPLEMENTAL_PAD_50x50 <span>× 16</span></div></div>
 </div>
 
-<div class="fp" data-d="-12" style="left:1060px;top:40px;width:220px">
+<div class="fp" data-d="-12" style="left:1054px;top:40px;width:222px">
 <h6><span class="dots"><i></i><i></i><i></i></span><span class="en">Layer style</span><span class="zh">图层样式</span></h6>
 <div class="sl"><span>Fill</span><b style="--p:64%"></b><em>66%</em></div>
 <div class="sl"><span>Frame</span><b style="--p:30%"></b><em>1 px</em></div>
@@ -304,7 +304,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 <div class="sl"><span>Z (2.5D)</span><b style="--p:44%"></b><em>0.22</em></div>
 </div>
 
-<div class="fp" data-d="-6" style="left:1040px;top:300px;width:250px">
+<div class="fp" data-d="-6" style="left:1050px;top:300px;width:236px">
 <h6><span class="dots"><i></i><i></i><i></i></span><span class="en">DRC results</span><span class="zh">DRC 结果</span></h6>
 <div class="res"><i></i><span>Si.W.1 min width</span><em>0</em></div>
 <div class="res"><i></i><span>Si.S.1 min space</span><em>0</em></div>
