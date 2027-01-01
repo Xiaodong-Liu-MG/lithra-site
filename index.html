@@ -389,13 +389,13 @@ const start3D=()=>{
   const key=new THREE.DirectionalLight(0xffffff,1.15);key.position.set(-8,22,14);scene.add(key);
   const rim=new THREE.DirectionalLight(0x8fa8ff,0.6);rim.position.set(14,6,-16);scene.add(rim);
   const Z=8,S=[ /* layer: z, thickness (µm), material */
-    {k:'1',z:-0.18,t:0.18,m:new THREE.MeshPhysicalMaterial({color:0xbfe4ff,transparent:true,opacity:.22,roughness:.08,metalness:0,depthWrite:false}),e:0x9fc8ff,eo:.55},
+    {k:'1',z:-0.18,t:0.18,m:new THREE.MeshStandardMaterial({color:0x3b3f4c,roughness:.7,metalness:.05}),e:0x2a3560,eo:.5},
     {k:'2',z:0,t:0.22,m:new THREE.MeshStandardMaterial({color:0x3d58b0,roughness:.35,metalness:.3}),e:0x1a2550,eo:.35},
-    {k:'3',z:0.22,t:0.12,m:new THREE.MeshPhysicalMaterial({color:0xcfeaff,transparent:true,opacity:.16,roughness:.05,depthWrite:false}),e:0xbfe0ff,eo:.5},
+    {k:'3',z:0.22,t:0.12,m:new THREE.MeshStandardMaterial({color:0x17707f,roughness:.5,metalness:.05}),e:0x1f4d58,eo:.5},
     {k:'4',z:0.34,t:0.08,m:new THREE.MeshStandardMaterial({color:0xd9a441,roughness:.28,metalness:.85}),e:0x6b4a10,eo:.6},
   ];
   const stack=new THREE.Group();stack.rotation.x=-Math.PI/2;scene.add(stack);
-  const groups=S.map((L,i)=>{const g=new THREE.Group();g.renderOrder=(i===0||i===2)?2:1;
+  const groups=S.map((L,i)=>{const g=new THREE.Group();g.renderOrder=1;
     for(const poly of GEO[L.k]||[]){const sh=new THREE.Shape(poly.map(p=>new THREE.Vector2(p[0]-10,p[1]-7)));
       const geo=new THREE.ExtrudeGeometry(sh,{depth:L.t*Z,bevelEnabled:false,curveSegments:1});
       const mesh=new THREE.Mesh(geo,L.m);mesh.renderOrder=g.renderOrder;g.add(mesh);
