@@ -61,12 +61,18 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 /* AI agents over MCP */
 .agent{width:50%;background:#04061a;color:#d6daf5;padding:73px 56px;display:flex;flex-direction:column;justify-content:center;gap:34px}
 .flow{display:flex;align-items:center;gap:0;font-size:12.5px}
-.flow .n{flex:none;padding:9px 13px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:#0d1130;white-space:nowrap;line-height:1.25}
+.flow .n{flex:none;min-width:0;padding:9px 13px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:#0d1130;white-space:nowrap;line-height:1.25}
 .flow .n b{display:block;font-weight:600;color:#fff;font-size:13px}
 .flow .n i{font-style:normal;color:#8d93b8;font-size:11.5px}
 .flow .n.you{border-color:#5cc8f2;background:rgba(92,200,242,.08)}
 .flow .e{flex:1 1 0;min-width:14px;height:1px;background:linear-gradient(90deg,rgba(92,200,242,.15),rgba(92,200,242,.7));position:relative}
 .flow .e::after{content:'';position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:5px solid rgba(92,200,242,.85);border-right:0}
+.howto{list-style:none;margin:0;padding:0;counter-reset:st;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.howto li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;align-items:start;column-gap:14px;font-size:13.5px;line-height:19px;color:#a9afd3}
+.howto li::before{content:counter(st);margin-top:-3px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(92,200,242,.55);color:#9fdcf7;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.howto b{display:block;color:#fff;font-weight:600;font-size:14px;margin-bottom:2px}
+.asks{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.asks .q{margin:0;padding:10px 14px;border-radius:14px 14px 14px 4px;background:#0d1130;border:1px solid rgba(255,255,255,.1);font-size:13px;color:#e6e9ff}
 .cmd{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b0f2a;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 18px;color:#e6e9ff;overflow-x:auto;white-space:pre}
 .cmd .p{color:#5cc8f2;user-select:none}.cmd .c{color:#7d84ad}
 .tools{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:baseline}
@@ -238,7 +244,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
  .features li{font-size:14px;padding-left:8px}
  .features svg{margin-right:20px}
  .gl{width:100%;min-height:0;height:calc(100vw * .95)}
- .agent{width:100%;padding:36px 22px;gap:24px;order:2}.flow{flex-wrap:wrap;gap:8px}.flow .e{display:none}.cmd{font-size:11px;padding:12px 14px}.tools{grid-template-columns:1fr;gap:6px}.tools dt{margin-top:6px}
+ .agent{width:100%;padding:36px 22px;gap:24px;order:2}.flow{flex-wrap:wrap;gap:8px}.flow .e{display:none}.howto{grid-template-columns:1fr;gap:16px}
  .lbl3{display:none}
  .steps{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:36px}
  .footer{flex-direction:column;padding:60px 25px 80px}
@@ -320,22 +326,20 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 
 <section class="split" id="agents">
 <div class="agent" aria-label="How an AI agent connects to Lithra over MCP">
-<div class="flow"><div class="n"><b>Claude Code · Codex</b><i><span class="en">your AI agent</span><span class="zh">你的 AI Agent</span></i></div><span class="e"></span><div class="n"><b>lithra-mcp</b><i><span class="en">in the app bundle</span><span class="zh">随应用提供</span></i></div><span class="e"></span><div class="n"><b><span class="en">Draft</span><span class="zh">草稿</span></b><i><span class="en">edits and checks</span><span class="zh">修改与检查</span></i></div><span class="e"></span><div class="n you"><b>Apply</b><i><span class="en">only you</span><span class="zh">只由你确认</span></i></div></div>
-<div class="cmd"><span class="c"># <span class="en">Register Lithra once in Claude Code</span><span class="zh">在 Claude Code 中登记一次</span></span>
-<span class="p">$ </span>claude mcp add --scope user lithra -- \
-    /Applications/Lithra.app/Contents/MacOS/lithra-mcp</div>
-<dl class="tools">
-<dt><span class="en">Read</span><span class="zh">读取</span></dt><dd class="k"><code>layout_context</code><code>view__state</code><code>cell__tree</code><code>layers__statistics</code><code>object__query_region</code><code>find_objects</code><code>read_geometry</code><code>inspect_ports</code></dd>
-<dt><span class="en">Edit</span><span class="zh">编辑</span></dt><dd class="k k2"><code>script__inspect</code><code>script__edit</code><code>route__setup</code><code>stage_routes</code><code>remove_draft_routes</code></dd>
-<dt><span class="en">Check</span><span class="zh">检查</span></dt><dd class="k k3"><code>draft__review</code><code>check_routes</code><code>drc__run</code></dd>
-<dt><span class="en">View</span><span class="zh">视图</span></dt><dd class="k k4"><code>view__fit</code><code>view__zoom</code><code>view__go_to</code></dd>
-</dl>
+<div class="flow"><div class="n"><b><span class="en">Your AI agent</span><span class="zh">你的 AI Agent</span></b><i><span class="en">understands and plans</span><span class="zh">理解需求、规划任务</span></i></div><span class="e"></span><div class="n"><b>Lithra</b><i><span class="en">edits and checks a draft</span><span class="zh">在草稿中修改并检查</span></i></div><span class="e"></span><div class="n you"><b><span class="en">You</span><span class="zh">你</span></b><i><span class="en">review and apply</span><span class="zh">审阅并应用</span></i></div></div>
+<ol class="howto">
+<li><div><b><span class="en">Turn it on</span><span class="zh">开启</span></b><span class="en">In Lithra, open Connection Settings and allow external AI tools.</span><span class="zh">在 Lithra 的连接设置中允许外部 AI 工具。</span></div></li>
+<li><div><b><span class="en">Add Lithra to your agent</span><span class="zh">把 Lithra 加到 Agent 里</span></b><span class="en">Add Lithra to any AI agent that supports MCP, using the setup text Lithra provides.</span><span class="zh">按 Lithra 提供的设置，把它添加到任何支持 MCP 的 AI Agent。</span></div></li>
+<li><div><b><span class="en">Ask in plain words</span><span class="zh">用自然语言提出要求</span></b><span class="en">Open a layout and tell the agent what you need.</span><span class="zh">打开版图，直接告诉 Agent 你要做什么。</span></div></li>
+<li><div><b><span class="en">Review and apply</span><span class="zh">审阅并应用</span></b><span class="en">Look over the draft in Lithra, then click Apply or discard it.</span><span class="zh">在 Lithra 里查看草稿，满意就点 Apply，不满意就丢弃。</span></div></li>
+</ol>
+<div class="asks"><p class="q"><span class="en">“How many grating couplers are on this chip?”</span><span class="zh">“这个芯片上有多少个光栅耦合器？”</span></p><p class="q"><span class="en">“Move the lowest coupler down 10 µm and reconnect its waveguide.”</span><span class="zh">“把最下面的耦合器下移 10 µm，并重新连好波导。”</span></p></div>
 </div>
 <div class="info">
 <p class="label rv"><span class="en">AI agents</span><span class="zh">AI Agent</span></p>
 <h2 class="rv d1"><span class="en">Work with your AI agent</span><span class="zh">与你的 AI Agent<br>协作完成版图</span></h2>
 <div class="copy rv d2">
-<p><span class="en">Connect Claude Code, Codex or another MCP client. The agent reads the open layout, edits it in a draft and checks its own work with Lithra's tools. The layout does not change until you click Apply.</span><span class="zh">通过 MCP 连接 Claude Code、Codex 或其他 MCP 客户端。Agent 读取当前打开的版图，在草稿中修改，并用 Lithra 的工具检查结果。你点击 Apply 之前，原版图不会改变。</span></p>
+<p><span class="en">Connect an AI agent that supports MCP. The agent reads the open layout, edits it in a draft and checks its own work with Lithra's tools. The layout does not change until you click Apply.</span><span class="zh">连接支持 MCP 的 AI Agent。Agent 读取当前打开的版图，在草稿中修改，并用 Lithra 的工具检查结果。你点击 Apply 之前，原版图不会改变。</span></p>
 </div>
 <ul class="features two" id="agentf"></ul>
 </div>
@@ -397,7 +401,7 @@ document.getElementById('hood').innerHTML=hood.map(f=>`<li class="rv">${ico(f[0]
 const agentf=[
  ['plug','Off until you allow it','默认关闭，由你授权','Turn on external AI tools in Connection Settings. Each document asks for your permission the first time an agent opens it.','在连接设置中开启外部 AI 工具。Agent 第一次访问某个文档时，Lithra 会请你确认。'],
  ['draft','Every edit goes into one draft','所有修改进入同一份草稿','The agent can edit, route, review and correct many times; you see the result before anything is written.','Agent 可以多次修改、布线、审阅和纠正，写入之前你都能先看到结果。'],
- ['lock','No apply, save or export','不能应用、保存或导出','Agents have no tool to apply, save, undo or export. Their scripts run without network access and write only to a job folder.','Agent 没有应用、保存、撤销或导出的工具。它的脚本不能联网，只能写入本次任务的临时目录。'],
+ ['lock','No apply, save or export','不能应用、保存或导出','The agent can only propose changes. Applying, saving and exporting stay in your hands.','Agent 只能提出修改，应用、保存和导出始终由你决定。'],
  ['undo','One Undo for the whole task','一次撤销整个任务','After you apply, a single Undo reverts everything the agent changed.','应用之后，一次撤销即可还原 Agent 的全部修改。']];
 document.getElementById('agentf').innerHTML=agentf.map(f=>`<li class="rv">${ico(f[0])}<span><span class="en">${f[1]}<small>${f[3]}</small></span><span class="zh">${f[2]}<small>${f[4]}</small></span></span></li>`).join('');
 
