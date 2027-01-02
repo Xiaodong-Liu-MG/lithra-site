@@ -84,6 +84,31 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 .btns{display:flex;gap:10px}.btns span{font-size:13px;font-weight:500;padding:7px 16px;border-radius:999px}
 .btns .b1{background:#fff;color:#000;border:1px solid #fff}.btns .b2{border:1px solid rgba(255,255,255,.25);color:#d6daf5}
 .agent .note{margin:0;font-size:12px;color:#5f6590}
+.steps4{list-style:none;margin:44px 0 0;padding:0;counter-reset:s4}
+.steps4 li{counter-increment:s4;display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:19px;color:var(--grey2)}
+.steps4 li:last-child{border-bottom:0}
+.steps4 li::before{content:counter(s4);flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #1d1d1f;color:#1d1d1f;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steps4 li>div{min-width:0}
+.steps4 b{display:block;font-size:14px;line-height:20px;font-weight:500;color:#333;margin:3px 0 3px}
+.steps4 em{font-style:normal;color:#333}
+.split.rev .agent.su{order:2;min-width:0}
+#model .gl{order:-1}
+.su .tabs,.su .try,.su .note{width:100%;max-width:520px}
+.tl{display:flex;gap:4px;margin-bottom:14px}
+.tl button{font:inherit;font-size:13px;font-weight:500;color:#9aa0c6;background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.tl button:hover{color:#fff}
+.tl button[aria-selected=true]{background:rgba(255,255,255,.12);color:#fff}
+.tl button:focus-visible,.cp:focus-visible{outline:2px solid #5cc8f2;outline-offset:2px}
+.tabs [role=tabpanel]{background:#0b0f2a;border:1px solid rgba(255,255,255,.12);border-radius:14px;min-height:146px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 0 18px;font-size:12px;color:#9aa0c6}
+.cp{font:inherit;font-size:12px;font-weight:500;color:#d6daf5;background:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 13px;cursor:pointer;flex:none}
+.cp:hover{border-color:rgba(255,255,255,.5)}
+.tabs pre{margin:0;padding:12px 18px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/20px ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fdcf7}
+.tabs .hint{margin:12px 0 0;font-size:12px;line-height:18px;color:#8d93b8}
+.try .who{margin:0 0 12px;font-size:12px;font-weight:600;color:#8d93b8}
+.try ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;justify-items:start}
+.try li{background:#0d1130;border:1px solid rgba(255,255,255,.12);border-radius:14px 14px 14px 4px;padding:10px 15px;font-size:14px;line-height:20px;color:#fff}
+.su .note{color:#8d93b8;line-height:18px}
 .ags{margin-top:34px}
 .ags p{margin:0 0 14px;font-size:13px;color:var(--grey2)}
 .ags ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 22px;max-width:460px}
@@ -378,7 +403,22 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 </div>
 </section>
 
-<section class="split rev" id="model">
+<section class="split rev" id="setup">
+<div class="info">
+<p class="label rv"><span class="en">Setup</span><span class="zh">连接方法</span></p>
+<h2 class="rv d1"><span class="en">Connect your agent<br>in four steps</span><span class="zh">四步连接<br>你的 AI Agent</span></h2>
+<ol class="steps4"><li class="rv"><div><b><span class="en">Turn on access in Lithra</span><span class="zh">在 Lithra 中开启连接</span></b><span class="en">Open Lithra AI → Connection Settings and turn on <em>Allow external AI tools</em>.</span><span class="zh">打开 Lithra AI → Connection Settings，开启 <em>Allow external AI tools</em>。</span></div></li><li class="rv"><div><b><span class="en">Add Lithra to your agent</span><span class="zh">把 Lithra 添加到你的 Agent</span></b><span class="en">The MCP server is included in the app, with nothing else to download. Copy the setup for your agent and add it once.</span><span class="zh">MCP 服务已包含在应用中，无需另外下载。复制对应 Agent 的配置，添加一次即可。</span></div></li><li class="rv"><div><b><span class="en">Open a layout and ask</span><span class="zh">打开版图，提出需求</span></b><span class="en">Describe the task to your agent in plain language. Lithra asks for your permission the first time.</span><span class="zh">用日常语言向 Agent 描述任务。首次访问时，Lithra 会请你授权。</span></div></li><li class="rv"><div><b><span class="en">Review the draft</span><span class="zh">审阅草稿</span></b><span class="en">Check the result on the canvas, then apply or discard it.</span><span class="zh">在画布上检查结果，然后应用或丢弃。</span></div></li></ol>
+</div>
+<div class="agent su">
+<div class="tabs"><div class="tl" role="tablist" aria-label="AI agent"><button type="button" role="tab" id="tb-cc" aria-controls="tp-cc" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" id="tb-cx" aria-controls="tp-cx" aria-selected="false" tabindex="-1">Codex</button><button type="button" role="tab" id="tb-ot" aria-controls="tp-ot" aria-selected="false" tabindex="-1"><span class="en">Other agents</span><span class="zh">其他 Agent</span></button></div><div role="tabpanel" id="tp-cc" aria-labelledby="tb-cc"><div class="ch"><span><span class="en">Run in Terminal</span><span class="zh">在终端中运行</span></span><button type="button" class="cp"><span class="en">Copy</span><span class="zh">复制</span></button></div><pre><code>claude mcp add --scope user lithra -- '/Applications/Lithra.app/Contents/MacOS/lithra-mcp'</code></pre></div><div role="tabpanel" id="tp-cx" aria-labelledby="tb-cx" hidden><div class="ch"><span><span class="en">Add to ~/.codex/config.toml</span><span class="zh">添加到 ~/.codex/config.toml</span></span><button type="button" class="cp"><span class="en">Copy</span><span class="zh">复制</span></button></div><pre><code>[mcp_servers.lithra]
+command = "/Applications/Lithra.app/Contents/MacOS/lithra-mcp"
+tool_timeout_sec = 600</code></pre></div><div role="tabpanel" id="tp-ot" aria-labelledby="tb-ot" hidden><div class="ch"><span><span class="en">Add a local (stdio) MCP server with this command</span><span class="zh">添加本地（stdio）MCP 服务，命令填写</span></span><button type="button" class="cp"><span class="en">Copy</span><span class="zh">复制</span></button></div><pre><code>/Applications/Lithra.app/Contents/MacOS/lithra-mcp</code></pre></div><p class="hint"><span class="en">These paths assume Lithra is in the Applications folder. Connection Settings shows the exact text for your Mac.</span><span class="zh">以上路径假定 Lithra 位于“应用程序”文件夹。Connection Settings 中会显示适用于本机的完整内容。</span></p></div>
+<div class="try"><p class="who"><span class="en">Then ask, for example</span><span class="zh">连接后可以这样说</span></p><ul><li><span class="en">Which cells and layers does this layout use?</span><span class="zh">这个版图用了哪些 cell 和图层？</span></li><li><span class="en">Find the optical ports that are not connected and show me where they are.</span><span class="zh">找出还没有连接的光学端口，并指给我看。</span></li><li><span class="en">Move the two rings 20 µm apart and reconnect the waveguides.</span><span class="zh">把两个环的间距调到 20 µm，再重新连好波导。</span></li></ul></div>
+<p class="note"><span class="en">Layout data that the agent reads is sent to its AI provider. Do not grant access to files under a confidentiality agreement.</span><span class="zh">Agent 读取的版图数据会发送给其 AI 服务提供方。受保密协议限制的文件请勿授权。</span></p>
+</div>
+</section>
+
+<section class="split" id="model">
 <div class="info">
 <p class="label rv"><span class="en">Under the hood</span><span class="zh">技术细节</span></p>
 <h2 class="rv d1"><span class="en">Built to stay responsive<br>on dense layouts</span><span class="zh">为高密度版图<br>保持流畅而设计</span></h2>
@@ -437,6 +477,15 @@ const agentf=[
  ['lock','No apply, save or export','不能应用、保存或导出','The agent can only propose changes. Applying, saving and exporting stay in your hands.','Agent 只能提出修改，应用、保存和导出始终由你决定。'],
  ['undo','One Undo for the whole task','一次撤销整个任务','After you apply, a single Undo reverts everything the agent changed.','应用之后，一次撤销即可还原 Agent 的全部修改。']];
 document.getElementById('agentf').innerHTML=agentf.map(f=>`<li class="rv">${ico(f[0])}<span><span class="en">${f[1]}<small>${f[3]}</small></span><span class="zh">${f[2]}<small>${f[4]}</small></span></span></li>`).join('');
+
+/* setup tabs */
+(()=>{const T=[...document.querySelectorAll('.tl button')];
+const sel=b=>T.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+T.forEach((b,i)=>{b.onclick=()=>sel(b);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=T[(i+d+T.length)%T.length];sel(n);n.focus()}}});
+document.querySelectorAll('.cp').forEach(b=>{const h=b.innerHTML;b.onclick=async()=>{const c=b.closest('[role=tabpanel]').querySelector('code');
+ try{await navigator.clipboard.writeText(c.textContent);b.innerHTML='<span class="en">Copied</span><span class="zh">已复制</span>'}
+ catch{getSelection().selectAllChildren(c);return}
+ setTimeout(()=>b.innerHTML=h,1600)}})})();
 
 /* reveal */
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{rootMargin:'0px 0px -6% 0px'});
