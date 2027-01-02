@@ -82,7 +82,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 .sc.done{border-color:rgba(92,200,242,.45)}
 .sc .msg{margin:0 0 14px;font-size:15px;color:#fff}
 .btns{display:flex;gap:10px}.btns span{font-size:13px;font-weight:500;padding:7px 16px;border-radius:999px}
-.btns .b1{background:#fff;color:#000}.btns .b2{border:1px solid rgba(255,255,255,.25);color:#d6daf5}
+.btns .b1{background:#fff;color:#000;border:1px solid #fff}.btns .b2{border:1px solid rgba(255,255,255,.25);color:#d6daf5}
 .agent .note{margin:0;font-size:12px;color:#5f6590}
 .ags{margin-top:34px}
 .ags p{margin:0 0 14px;font-size:13px;color:var(--grey2)}
@@ -207,6 +207,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
 .lbl3::after{content:"";order:-0;}
 .lbl3 b{padding:3px 8px;border-radius:999px;background:rgba(10,14,40,.72);border:1px solid rgba(223,227,255,.18);backdrop-filter:blur(6px)}
 .lbl3 b{font-weight:500}
+.lbl3.fl{flex-direction:row-reverse}.lbl3.fl::before{margin-left:0;margin-right:-2.5px}
 .fallback3{position:absolute;inset:0;display:grid;place-items:center;color:#a3a9c8;font-size:14px;text-align:center;padding:20px}
 .gl .cap{position:absolute;left:22px;bottom:18px;font-size:12px;color:rgba(230,234,255,.7);max-width:80%}
 #prog3{display:none}
@@ -241,7 +242,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
  .nav-date{display:none}
  .hero{padding-top:60px;display:flex;flex-direction:column;padding-bottom:20px}
  .hero .buttons{order:3;margin-top:36px}
- .hero h1{font-size:calc((100vw - 50px) / 8.2);line-height:1.04}
+ .hero h1{font-size:calc((100vw - 50px) / 9.2);line-height:1.04}
  html[lang=zh-CN] .hero h1{font-size:calc((100vw - 40px) / 7.6);line-height:1.15}
  .sub{margin-top:14px;font-size:17.5px;line-height:22px;padding:0 20px}
  .stage-wrap{margin-top:28px}
@@ -254,7 +255,7 @@ html[lang=zh-CN] .hero h1{letter-spacing:-.01em;line-height:82px}
  .gallery{width:100%;height:calc(100vw * .62);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .gallery::-webkit-scrollbar{display:none}
  .track{flex-direction:row;width:max-content}
- .tile{flex:none;width:100vw;height:100%;border:0}
+ .tile{flex:none;width:88vw;height:100%;border:0;border-right:2px solid #000}
  .tile{scroll-snap-align:start}
  .info,.split.rev .info{width:100%;padding:42px 32px 40px 29px;order:1;align-items:stretch}
  .split.rev .gl{order:0}
@@ -501,7 +502,7 @@ const start3D=()=>{
     renderer.render(scene,cam);
     stack.updateMatrixWorld(true);
     S.forEach((L,i)=>{const d=lblFor[L.k],A=anc[L.k];v.set(A[0],A[1],S[i].z*Z+e*i*G+L.t*Z).applyMatrix4(stack.matrixWorld).project(cam);
-      const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;d.style.transform=`translate(${x.toFixed(0)}px,${(y-9).toFixed(0)}px)`;d.style.opacity=(x>W-140||v.z>1)?0:Math.max(0,Math.min(1,(e-.5)*4)).toFixed(2)})};
+      const x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;const fl=x>W-140;d.classList.toggle('fl',fl);d.style.transform=`translate(${x.toFixed(0)}px,${(y-9).toFixed(0)}px)`+(fl?' translateX(-100%)':'');d.style.opacity=(x<8||v.z>1)?0:Math.max(0,Math.min(1,(e-.5)*4)).toFixed(2)})};
   requestAnimationFrame(frame);
 };
 
